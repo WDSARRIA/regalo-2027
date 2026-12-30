@@ -1,0 +1,98 @@
+#scene{background:none}
+#scene:before,#lid{content:"";position:absolute;inset:0;width:100%;height:100%;background:url(noche.webp) center/100% 100%;box-shadow:none;border:0;border-radius:0}
+#scene:before{clip-path:polygon(0 0,50% 0,50.8% 48%,86.6% 49%,86.6% 0,100% 0,100% 100%,0 100%)}
+#lid{clip-path:polygon(49.8% 0,50.6% 48.2%,86.8% 49.2%,86.8% 0);transform-origin:68% 48%;transform:perspective(1200px) rotateX(-32deg);transition:transform .65s ease-in-out}
+.opening #lid{transform:perspective(1200px) rotateX(0);opacity:1}
+#scene{mask-image:linear-gradient(transparent,#000 6% 94%,transparent)}
+@media(max-width:800px){#scene{mask-image:linear-gradient(transparent,#000 10% 85%,transparent)}.spark{display:none}}
+#cover section{transition-property:opacity,transform}
+#scene,.disc{cursor:pointer}
+@media(max-width:600px) and (max-height:700px) and (orientation:portrait){
+ body #player{padding-block:72px 6px;gap:25px}
+ body #player .deck{width:36svh}
+ body #player #hint{display:none}
+ body #player h2{font-size:25px;margin:4px 0}
+ body #player canvas{height:16px;margin:5px 0 0}
+ body #cover{padding:74px 0 10px}
+ body #cover #scene{width:79svh}
+ body #cover p{margin-top:6px;font-size:14px}
+ body #openGift{padding:10px 18px}
+}
+.disc{animation:spin 2.2s linear infinite paused;touch-action:manipulation;user-select:none}
+.playing .disc{animation-play-state:running}
+.disc .label{animation:none}
+.disc:before,.disc:after{content:"";position:absolute;inset:1%;border-radius:50%;pointer-events:none}
+.disc:before{background:conic-gradient(transparent 14deg,#ffdc91 15deg 22deg,transparent 23deg 27deg,#ffedba 28deg 30deg,transparent 31deg 178deg,#ffcb69 179deg 182deg,transparent 183deg);mask-image:radial-gradient(closest-side,transparent 97%,black 97%)}
+.disc:after{background:repeating-conic-gradient(#f6dfb566 0 .35deg,transparent .4deg 2deg);mask-image:radial-gradient(closest-side,transparent 95%,black 95% 96%,transparent 96%)}
+.arm{cursor:grab;touch-action:none;user-select:none;z-index:1}
+.pivot{z-index:2;pointer-events:none}
+.arm:before{content:'';position:absolute;inset:0 -20px -20px}
+.dragging .arm{cursor:grabbing;transition:none;transform:rotate(var(--angle))}
+#hint{color:#ead8b9;font-size:14px;margin:0 0 20px}
+#player{min-height:100dvh}
+#vol,#seek{min-height:32px}
+#list{padding-bottom:12px}
+dialog{max-height:80dvh;overscroll-behavior:contain}
+#player section{min-width:0}
+#queue{white-space:nowrap}
+@media(min-width:801px) and (max-width:1100px){
+ #player{gap:5vw;padding-inline:4%}
+ #player section{width:40vw}
+ .deck{width:46vw}
+ #cover section{width:45%;padding-left:3vw}
+ p{max-width:85%}
+}
+@media(orientation:portrait) and (min-width:601px){
+ #player{flex-direction:column;padding:105px 4% 26px;gap:42px}
+ #player section{width:min(76vw,530px)}
+ .deck{width:min(78vw,50svh)}
+ h2{font-size:42px;margin:10px 0}
+ canvas{height:32px;margin:12px 0 0}
+ #hint{margin-bottom:14px}
+ #cover{flex-direction:column;justify-content:center;padding:110px 0 30px}
+ #cover section{display:contents}
+ #scene{position:relative;order:2;width:min(146vw,88svh);right:auto;top:auto;margin:-1vh 0;transform:translateX(-17%)}
+ .opening #scene{transform:translateX(-17%) scale(2)}
+ #openGift{order:3}
+ h1{text-align:center;font-size:6.5svh;margin:16px auto 0}
+ em{font-size:16svh}
+ p{text-align:center;margin:12px 0 0;font-size:21px}
+}
+@media(max-width:600px) and (orientation:portrait){
+ #player{gap:32px;padding:80px 5% 14px}
+ .deck{width:min(86vw,40svh)}
+ #hint{font-size:12px;margin-bottom:10px}
+ .controls{margin:3px 0 8px}
+ #vol{width:26%}
+ #queue{padding:0 10px}
+}
+@media(orientation:landscape) and (max-height:600px){
+ header{padding:4px 3%;font-size:17px}
+ #home{width:64px;height:50px}#home img{width:118px}
+ #player,#cover{flex-direction:row;justify-content:center;gap:4vw;padding:62px 3% 12px}
+ #player section{width:46vw}
+ .deck{width:min(42vw,78svh)}
+ #hint{display:none}
+ h2{font-size:clamp(21px,3.3vw,32px);margin:5px 0}
+ #artist{font-size:15px}
+ canvas{height:18px;margin:6px 0 0}
+ #seek{min-height:22px}
+ .controls{margin:2px 0}
+ #play{width:48px;height:48px}
+ #vol{width:22%}
+ #queue{padding:0 9px;font-size:13px}
+ #cover{justify-content:flex-start}
+ #cover section{display:block;width:45%;padding:0}
+ #scene{position:absolute;width:100vw;top:50%;right:0;transform:translateY(-50%);margin:0}
+ .opening #scene{transform:translateY(-50%) scale(2)}
+ h1{font-size:5vw;margin:8px 0 0}
+ em{font-size:15vw}
+ p{font-size:14px;margin:6px auto 12px}
+ #openGift{padding:8px 16px;font-size:14px}
+ .kicker{font-size:10px;letter-spacing:2px}
+}
+
+
+/* El disco sigue a la reproducción incluso con efectos reducidos. */
+body.reduce .disc{animation:spin 2.2s linear infinite paused!important}
+body.reduce.playing .disc{animation-play-state:running!important}

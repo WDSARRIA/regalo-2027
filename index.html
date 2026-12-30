@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es-CO"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ponle ritmo al 2027 · WD Studios</title>
+<meta property="og:title" content="¡Feliz 2027! · WD Studios">
+<meta property="og:description" content="Ponle ritmo al 2027 con 26 canciones. Que nunca nos falten motivos para celebrar.">
+<meta property="og:type" content="website"><meta property="og:image" content="https://wdsarria.github.io/regalo-ano-nuevo-wdstudios/postal.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="theme-color" content="#050403"><link rel="icon" href="logo.png"><link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="finish.css"><meta property="og:url" content="https://wdsarria.github.io/regalo-ano-nuevo-wdstudios/"></head><body>
+<header><button id="home" aria-label="Volver a la portada"><img src="logo.png" alt="WD Studios"></button>
+<div>¡Feliz 2027! <small>Les desea WD Studios</small></div>
+<button id="motion" aria-pressed="false" aria-label="Reducir movimiento"></button></header>
+<main id="cover">
+<div id="scene"><div id="lid"></div></div>
+<section><div class="kicker">✦　 REGALO MUSICAL　 ✦</div>
+<h1>Ponle ritmo al<br><em>2027</em></h1>
+<p>Que nunca nos falten motivos para celebrar</p>
+<button id="openGift"><svg viewBox="0 0 24 24"><path d="M2 8h20v4H2z M4 12v9h16v-9 M12 8v13 M12 8C0 9 6-5 12 8C24 9 18-5 12 8Z"/></svg>Abre tu regalo musical</button>
+</section></main>
+<main id="player" hidden>
+<div class="deck"><div class="disc" role="button" tabindex="0" aria-label="Reproducir o pausar el disco"><div class="label"><b id="lt"></b><i></i><span id="la"></span></div></div>
+<div class="arm" role="slider" aria-label="Aguja, posición en segundos" aria-valuemin="0" tabindex="0"><div></div></div><div class="pivot"></div><div class="dial"></div></div>
+<section>
+<div id="hint">Toca el disco para pausar o desliza la aguja</div>
+<div class="kicker" id="number"></div>
+<div aria-live="polite"><h2 id="song"></h2><div id="artist"></div></div>
+<canvas width="720" height="74" aria-hidden="true"></canvas>
+<input id="seek" type="range" min="0" step=".1" value="0" aria-label="Posición de la canción">
+<div class="row times"><span id="now">0:00</span><span id="end"></span></div>
+<div class="row controls"><button id="shuffle" aria-pressed="false"></button><button id="prev"></button><button id="play"></button><button id="next"></button><button id="repeat" aria-pressed="false"></button></div>
+<div class="row"><button id="mute"></button><input id="vol" type="range" min="0" max="1" value=".8" step=".01" aria-label="Volumen"><button id="queue"></button></div>
+<div id="error" role="alert"></div></section></main>
+<dialog aria-labelledby="heading"><div class="row"><h3 id="heading">26 canciones</h3><button id="closeList"></button></div><div id="list"></div></dialog>
+<audio preload="none"></audio><script src="tracks.js"></script><script src="music.js"></script></body></html>
